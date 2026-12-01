@@ -4,7 +4,7 @@
 	let container: HTMLDivElement;
 	let canvas: HTMLCanvasElement;
 
-	const KNOWN_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14, 0);
+	const KNOWN_NEW_MOON = Date.UTC(2026, 5, 14, 21, 54, 0);
 	const SYNODIC_MS = 29.53058867 * 86400000;
 
 	function getMoonPhase(): number {
