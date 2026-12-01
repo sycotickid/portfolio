@@ -25,7 +25,5 @@
 	"observability": {
 		"enabled": true,
 	},
-	"vars": {
-		"RESEND_API_KEY": "",
-	},
+	"vars": {},
 }
