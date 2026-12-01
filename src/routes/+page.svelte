@@ -10,7 +10,6 @@
 	} from "$lib/db";
 	import {
 		profileData,
-		experienceData,
 		skillsData,
 		educationData,
 		projectsData,
@@ -34,7 +33,7 @@
 	import Contact from "$lib/components/sections/Contact.svelte";
 
 	let profile: Profile = profileData;
-	let experiences: Experience[] = experienceData;
+	let experiences: Experience[] = getExperience();
 	let skills: Skill[] = skillsData;
 	let education: Education[] = educationData;
 	let projects: Project[] = projectsData;
@@ -131,7 +130,7 @@
 	/>
 	<About summary={profile.summary} />
 	<Skills {skills} />
-	<!-- <ProjectsSection {projects} /> -->
+	<ProjectsSection {projects} />
 	<ExperienceSection {experiences} />
 	<EducationSection {education} />
 	<Contact />

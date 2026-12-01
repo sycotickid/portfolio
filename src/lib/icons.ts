@@ -22,6 +22,7 @@ import {
 	siRocket,
 	siBlender,
 	siTypescript,
+	siThreedotjs,
 } from "simple-icons";
 
 export type SI = { path: string; hex: string; title: string };
@@ -53,4 +54,5 @@ export const skillIcons: Record<string, SI> = {
 	godot: siGodotengine,
 	blender: siBlender,
 	typescript: siTypescript,
+	threejs: siThreedotjs,
 };

@@ -48,6 +48,7 @@
 								target={skill.link ? "_blank" : undefined}
 								rel={skill.link ? "noopener noreferrer" : undefined}
 								class="skill-pill"
+								class:skill-pill-link={skill.link}
 								use:mouseGlow
 							>
 								{#if icon}
@@ -90,6 +91,11 @@
 		gap: 6px;
 		position: relative;
 		overflow: hidden;
+	}
+
+	.skill-pill-link {
+		cursor: pointer;
+		text-decoration: none;
 	}
 
 	.skill-pill::after {

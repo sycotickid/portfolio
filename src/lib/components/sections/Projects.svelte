@@ -1,9 +1,14 @@
 <script lang="ts">
 	import { fadeIn } from "$lib/actions/fadeIn";
 	import { skillIcons } from "$lib/icons";
-	import type { Project } from "$lib/data/seed";
+	import { skillsData } from "$lib/data/seed";
+	import type { Project, Skill } from "$lib/data/seed";
 
 	export let projects: Project[];
+
+	const techSkills: Record<string, Skill> = Object.fromEntries(
+		skillsData.filter((s) => s.icon).map((s) => [s.icon as string, s]),
+	);
 </script>
 
 <section id="projects" class="section-pad">
@@ -17,7 +22,7 @@
 						src={project.thumbnail}
 						alt=""
 						aria-hidden="true"
-						style="width: 100%; height: 160px; object-fit: cover; display: block; margin-bottom: 16px;"
+						style="width: 100%; height: 160px; object-fit: cover; object-position: center; display: block; margin-bottom: 16px;"
 					/>
 					<div style="margin-bottom: 12px;">
 						<h3
@@ -53,9 +58,11 @@
 						<div
 							style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto;"
 						>
-							{#each project.tech as t}
-								{@const icon = skillIcons[t]}
-								<span class="tech-pill">
+							{#each project.tech as tech}
+								{@const skill = techSkills[tech]}
+								{@const icon = skillIcons[skill?.icon ?? tech]}
+								{@const link = skill?.link}
+								{#snippet pillContent()}
 									{#if icon}
 										<svg
 											width="10"
@@ -68,8 +75,20 @@
 											<path d={icon.path} />
 										</svg>
 									{/if}
-									{t}
-								</span>
+									{tech}
+								{/snippet}
+								{#if link}
+									<a
+										class="tech-pill tech-pill-link"
+										href={link}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{@render pillContent()}
+									</a>
+								{:else}
+									<span class="tech-pill">{@render pillContent()}</span>
+								{/if}
 							{/each}
 						</div>
 					{/if}
@@ -93,6 +112,7 @@
 		border: 1px solid #2a2a2a;
 		background: rgba(255, 255, 255, 0.01);
 		transition: border-color 0.2s;
+		backdrop-filter: blur(4px);
 	}
 
 	.project-card:hover {
@@ -108,6 +128,19 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 4px;
+	}
+
+	.tech-pill-link {
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			border-color 0.2s,
+			color 0.2s;
+	}
+
+	.tech-pill-link:hover {
+		border-color: #5a84e7;
+		color: #f0ede8;
 	}
 
 	@media (max-width: 767px) {

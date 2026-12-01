@@ -8,6 +8,17 @@
 	function bullets(description: string): string[] {
 		return description.split("|").filter(Boolean);
 	}
+
+	const MONTHS = [
+		"Jan", "Feb", "Mar", "Apr", "May", "Jun",
+		"Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+	];
+
+	function formatDate(date: string): string {
+		const match = /^(\d{4})-(\d{2})$/.exec(date);
+		if (!match) return date;
+		return `${MONTHS[Number(match[2]) - 1]} ${match[1]}`;
+	}
 </script>
 
 <section
@@ -73,7 +84,7 @@
 									class="mono-meta"
 									style="white-space: nowrap; flex-shrink: 0; font-size: 0.7rem;"
 								>
-									{exp.start_date}–{exp.end_date}
+									{formatDate(exp.start_date)}–{formatDate(exp.end_date)}
 								</span>
 							</div>
 							<p

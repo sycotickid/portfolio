@@ -109,9 +109,10 @@ export function getProfile(): Profile {
 	return profileData;
 }
 
-export function getExperience(): Experience[] {
+export function getExperience(orderByDesc = true): Experience[] {
+	const direction = orderByDesc ? "DESC" : "ASC";
 	if (db) {
-		const res = db.exec("SELECT * FROM experience ORDER BY id");
+		const res = db.exec(`SELECT * FROM experience ORDER BY start_date ${direction}`);
 		if (res.length) {
 			return res[0].values.map(
 				([id, company, title, location, start_date, end_date, description, link]: unknown[]) =>
@@ -128,7 +129,11 @@ export function getExperience(): Experience[] {
 			);
 		}
 	}
-	return experienceData;
+	return [...experienceData].sort((a, b) =>
+		orderByDesc
+			? b.start_date.localeCompare(a.start_date)
+			: a.start_date.localeCompare(b.start_date),
+	);
 }
 
 export function getEducation(): Education[] {
